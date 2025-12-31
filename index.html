@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sergio Nieto | SQL Query Showcase Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a237e;
+            --secondary-blue: #283593;
+            --light-blue: #e8eaf6;
+            --primary-red: #c62828;
+            --secondary-red: #d32f2f;
+            --light-red: #ffebee;
+            --dark-gray: #333;
+            --light-gray: #f5f5f5;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--light-red);
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--light-red);
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .developer-name {
+            text-align: right;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light-red);
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--secondary-blue);
+            padding: 10px 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--primary-red);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-red);
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--dark-gray);
+        }
+        
+        /* Main Content */
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-red);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Database Schema Section */
+        .schema-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+            border-left: 6px solid var(--primary-blue);
+        }
+        
+        .schema-title {
+            color: var(--secondary-blue);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .schema-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+        }
+        
+        .table {
+            background-color: var(--light-blue);
+            border-radius: 8px;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-red);
+        }
+        
+        .table h3 {
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+        
+        .table ul {
+            list-style-type: none;
+        }
+        
+        .table li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .table li:last-child {
+            border-bottom: none;
+        }
+        
+        .pk {
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        
+        .fk {
+            color: var(--secondary-red);
+            font-style: italic;
+        }
+        
+        /* Query Showcase */
+        .query-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .query-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .query-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .query-header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .query-header h3 {
+            font-size: 1.3rem;
+        }
+        
+        .query-type {
+            background-color: var(--primary-red);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .query-body {
+            padding: 20px;
+        }
+        
+        .query-sql {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-red);
+        }
+        
+        .query-desc {
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+        
+        .query-results {
+            background-color: var(--light-gray);
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border: 1px dashed #ccc;
+        }
+        
+        /* Interactive Section */
+        .interactive-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+            border-right: 6px solid var(--primary-red);
+        }
+        
+        .query-builder {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .query-input {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .query-input textarea {
+            height: 200px;
+            padding: 15px;
+            border: 2px solid var(--light-blue);
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+        
+        .query-input textarea:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-blue {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-blue:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        .btn-red {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+        
+        .btn-red:hover {
+            background-color: var(--secondary-red);
+        }
+        
+        .results-container {
+            background-color: var(--light-gray);
+            padding: 15px;
+            border-radius: 5px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .sample-queries {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--light-blue);
+            border-radius: 5px;
+        }
+        
+        .sample-queries h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .query-example {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .query-example:hover {
+            background-color: #3d3d3d;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .skill-category {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary-blue);
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .skill-category h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-category ul {
+            list-style-type: none;
+            margin-left: 10px;
+        }
+        
+        .skill-category li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-category li i {
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+        
+        .skill-level {
+            display: inline-block;
+            margin-left: auto;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .skill-advanced {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .skill-intermediate {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .skill-expert {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            width: 30%;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            color: var(--light-red);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ddd;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: var(--light-red);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .portfolio-note {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--light-red);
+            margin-top: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .query-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .query-builder {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-section {
+                width: 45%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .developer-name {
+                text-align: center;
+                margin-top: 10px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .schema-diagram {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <div>
+                    <h1>SQL <span>Showcase</span></h1>
+                    <p class="tagline">Database Skills Portfolio</p>
+                </div>
+            </div>
+            <div class="header-contact">
+                <div class="developer-name">Sergio Nieto</div>
+                <p><i class="fas fa-user-tie"></i> Full Stack Developer</p>
+                <p><i class="fas fa-palette"></i> Red & Blue Theme Portfolio</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#schema"><i class="fas fa-sitemap"></i> Database Schema</a></li>
+                <li><a href="#queries"><i class="fas fa-code"></i> SQL Queries</a></li>
+                <li><a href="#interactive"><i class="fas fa-play-circle"></i> Interactive Demo</a></li>
+                <li><a href="#skills"><i class="fas fa-star"></i> Skills Showcase</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Sergio Nieto's SQL Portfolio</h2>
+            <div class="subtitle">Full Stack Developer & Database Specialist</div>
+            <p>This interactive portfolio showcases my SQL and database skills through practical examples, sample databases, and interactive queries. It demonstrates my ability to design, query, and integrate databases in web applications.</p>
+            <div style="margin-top: 30px;">
+                <button class="btn btn-red" onclick="scrollToSection('queries')">View SQL Examples</button>
+                <button class="btn btn-blue" onclick="scrollToSection('interactive')">Try Interactive Demo</button>
+                <button class="btn" onclick="scrollToSection('skills')" style="background-color: #6a1b9a; color: white;">My Skills</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Database Schema Section -->
+    <section id="schema" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Database Schema Design</h2>
+            <div class="schema-container">
+                <h3 class="schema-title">E-Commerce Database Structure</h3>
+                <p>This sample database represents an e-commerce platform with customers, products, orders, and order details. The schema demonstrates proper normalization and relational design principles that I implement in my projects.</p>
+                
+                <div class="schema-diagram">
+                    <div class="table">
+                        <h3>Customers</h3>
+                        <ul>
+                            <li><span class="pk">customer_id</span> (INT, PK)</li>
+                            <li>first_name (VARCHAR)</li>
+                            <li>last_name (VARCHAR)</li>
+                            <li>email (VARCHAR)</li>
+                            <li>phone (VARCHAR)</li>
+                            <li>registration_date (DATE)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="table">
+                        <h3>Products</h3>
+                        <ul>
+                            <li><span class="pk">product_id</span> (INT, PK)</li>
+                            <li>product_name (VARCHAR)</li>
+                            <li>category (VARCHAR)</li>
+                            <li>price (DECIMAL)</li>
+                            <li>stock_quantity (INT)</li>
+                            <li>supplier_id <span class="fk">(FK)</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="table">
+                        <h3>Orders</h3>
+                        <ul>
+                            <li><span class="pk">order_id</span> (INT, PK)</li>
+                            <li>customer_id <span class="fk">(FK)</span></li>
+                            <li>order_date (DATE)</li>
+                            <li>total_amount (DECIMAL)</li>
+                            <li>status (VARCHAR)</li>
+                            <li>shipping_address (TEXT)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="table">
+                        <h3>Order_Details</h3>
+                        <ul>
+                            <li><span class="pk">order_detail_id</span> (INT, PK)</li>
+                            <li>order_id <span class="fk">(FK)</span></li>
+                            <li>product_id <span class="fk">(FK)</span></li>
+                            <li>quantity (INT)</li>
+                            <li>unit_price (DECIMAL)</li>
+                            <li>subtotal (DECIMAL)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-style: italic; color: var(--primary-blue);"><i class="fas fa-lightbulb"></i> This schema demonstrates my ability to design normalized databases with proper relationships, constraints, and data integrity.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SQL Queries Section -->
+    <section id="queries" class="content-section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">SQL Query Examples</h2>
+            <p style="text-align: center; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">These examples showcase my proficiency in writing efficient, complex SQL queries for real-world applications.</p>
+            
+            <div class="query-container">
+                <!-- Query 1 -->
+                <div class="query-card">
+                    <div class="query-header">
+                        <h3>Basic SELECT with Filtering</h3>
+                        <span class="query-type">SELECT</span>
+                    </div>
+                    <div class="query-body">
+                        <p class="query-desc">Retrieve all products in the 'Electronics' category with price less than $500, ordered by price descending.</p>
+                        <div class="query-sql">
+SELECT product_id, product_name, price, stock_quantity<br>
+FROM Products<br>
+WHERE category = 'Electronics'<br>
+  AND price &lt; 500.00<br>
+ORDER BY price DESC;
+                        </div>
+                        <div class="query-results">
++-------------+----------------------+--------+----------------+<br>
+| product_id  | product_name         | price  | stock_quantity |<br>
++-------------+----------------------+--------+----------------+<br>
+| 1034        | Wireless Headphones  | 199.99 | 45             |<br>
+| 1021        | Bluetooth Speaker    | 89.99  | 78             |<br>
+| 1045        | USB-C Cable          | 19.99  | 150            |<br>
++-------------+----------------------+--------+----------------+
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Query 2 -->
+                <div class="query-card">
+                    <div class="query-header">
+                        <h3>JOIN Multiple Tables</h3>
+                        <span class="query-type">JOIN</span>
+                    </div>
+                    <div class="query-body">
+                        <p class="query-desc">Retrieve order details with customer information and product details using JOIN operations.</p>
+                        <div class="query-sql">
+SELECT o.order_id, o.order_date, c.first_name, c.last_name,<br>
+       p.product_name, od.quantity, od.unit_price<br>
+FROM Orders o<br>
+JOIN Customers c ON o.customer_id = c.customer_id<br>
+JOIN Order_Details od ON o.order_id = od.order_id<br>
+JOIN Products p ON od.product_id = p.product_id<br>
+WHERE o.status = 'Shipped'<br>
+ORDER BY o.order_date DESC<br>
+LIMIT 5;
+                        </div>
+                        <div class="query-results">
++----------+------------+------------+-----------+------------------+----------+------------+<br>
+| order_id | order_date | first_name | last_name | product_name     | quantity | unit_price |<br>
++----------+------------+------------+-----------+------------------+----------+------------+<br>
+| 10045    | 2023-06-15 | John       | Smith     | Wireless Mouse   | 2        | 29.99      |<br>
+| 10044    | 2023-06-14 | Sarah      | Johnson   | Laptop Backpack  | 1        | 59.99      |<br>
+| 10043    | 2023-06-14 | Michael    | Brown     | USB-C Cable      | 3        | 19.99      |<br>
++----------+------------+------------+-----------+------------------+----------+------------+
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Query 3 -->
+                <div class="query-card">
+                    <div class="query-header">
+                        <h3>Aggregate Functions & GROUP BY</h3>
+                        <span class="query-type">AGGREGATE</span>
+                    </div>
+                    <div class="query-body">
+                        <p class="query-desc">Calculate total sales by product category for the current month.</p>
+                        <div class="query-sql">
+SELECT p.category, <br>
+       COUNT(od.order_detail_id) as total_orders,<br>
+       SUM(od.quantity) as total_units_sold,<br>
+       SUM(od.quantity * od.unit_price) as total_revenue<br>
+FROM Order_Details od<br>
+JOIN Products p ON od.product_id = p.product_id<br>
+JOIN Orders o ON od.order_id = o.order_id<br>
+WHERE MONTH(o.order_date) = MONTH(CURRENT_DATE())<br>
+  AND YEAR(o.order_date) = YEAR(CURRENT_DATE())<br>
+GROUP BY p.category<br>
+ORDER BY total_revenue DESC;
+                        </div>
+                        <div class="query-results">
++-------------+---------------+---------------+---------------+<br>
+| category    | total_orders  | total_units_sold | total_revenue |<br>
++-------------+---------------+---------------+---------------+<br>
+| Electronics | 156           | 234            | 12567.45      |<br>
+| Clothing    | 89            | 145            | 5678.90       |<br>
+| Books       | 203           | 278            | 3456.78       |<br>
++-------------+---------------+---------------+---------------+
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Query 4 -->
+                <div class="query-card">
+                    <div class="query-header">
+                        <h3>Subquery & Conditional Logic</h3>
+                        <span class="query-type">SUBQUERY</span>
+                    </div>
+                    <div class="query-body">
+                        <p class="query-desc">Find customers who have placed orders above the average order value.</p>
+                        <div class="query-sql">
+SELECT c.customer_id, c.first_name, c.last_name,<br>
+       COUNT(o.order_id) as total_orders,<br>
+       AVG(o.total_amount) as avg_order_value<br>
+FROM Customers c<br>
+JOIN Orders o ON c.customer_id = o.customer_id<br>
+WHERE o.total_amount > (<br>
+    SELECT AVG(total_amount) FROM Orders<br>
+)<br>
+GROUP BY c.customer_id, c.first_name, c.last_name<br>
+HAVING COUNT(o.order_id) >= 2<br>
+ORDER BY avg_order_value DESC;
+                        </div>
+                        <div class="query-results">
++-------------+------------+-----------+---------------+---------------+<br>
+| customer_id | first_name | last_name | total_orders  | avg_order_value |<br>
++-------------+------------+-----------+---------------+---------------+<br>
+| 10023       | Emily      | Wilson    | 5             | 345.67         |<br>
+| 10045       | David      | Lee       | 3             | 289.99         |<br>
+| 10012       | Jennifer   | Taylor    | 2             | 267.50         |<br>
++-------------+------------+-----------+---------------+---------------+<br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Demo Section -->
+    <section id="interactive" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Interactive SQL Demo</h2>
+            <p style="text-align: center; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">Try writing your own SQL queries against the sample database. This demonstrates my ability to create interactive database interfaces.</p>
+            
+            <div class="interactive-container">
+                <div class="query-builder">
+                    <div class="query-input">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 15px;">SQL Query Editor</h3>
+                        <textarea id="sqlEditor" placeholder="Enter your SQL query here...">SELECT c.first_name, c.last_name, o.order_date, o.total_amount
+FROM Customers c
+JOIN Orders o ON c.customer_id = o.customer_id
+WHERE o.status = 'Completed'
+ORDER BY o.order_date DESC
+LIMIT 10;</textarea>
+                        <div>
+                            <button class="btn btn-blue" onclick="executeQuery()">Execute Query</button>
+                            <button class="btn btn-red" onclick="resetQuery()">Reset</button>
+                            <button class="btn" onclick="loadSampleQuery()" style="background-color: #6a1b9a; color: white;">Load Sample</button>
+                        </div>
+                        
+                        <div class="sample-queries">
+                            <h4>Try These Sample Queries:</h4>
+                            <div class="query-example" onclick="loadQueryExample(0)">
+                                SELECT * FROM Products WHERE price > 100;
+                            </div>
+                            <div class="query-example" onclick="loadQueryExample(1)">
+                                SELECT category, COUNT(*) FROM Products GROUP BY category;
+                            </div>
+                            <div class="query-example" onclick="loadQueryExample(2)">
+                                SELECT first_name, last_name FROM Customers ORDER BY registration_date DESC;
+                            </div>
+                            <div class="query-example" onclick="loadQueryExample(3)">
+                                SELECT p.product_name, SUM(od.quantity) as total_sold FROM Order_Details od JOIN Products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY total_sold DESC;
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="query-output">
+                        <h3 style="color: var(--primary-red); margin-bottom: 15px;">Query Results</h3>
+                        <div class="results-container" id="queryResults">
+                            <p>Results will appear here after executing a query.</p>
+                            <p>Try the default query or write your own using the database schema shown above.</p>
+                        </div>
+                        <div style="margin-top: 15px; font-size: 0.9rem;">
+                            <p><strong>Note:</strong> This is a frontend simulation. In a real application, queries would be sent to a backend server with a database connection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Showcase -->
+    <section id="skills" class="content-section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Sergio Nieto's Technical Skills</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">I possess a comprehensive skill set in database management, web development, and full-stack technologies. Below are my key technical competencies.</p>
+            
+            <div class="skills-container">
+                <!-- Database Skills -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-database"></i> Database Technologies</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> SQL (MySQL, PostgreSQL) <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> Database Design & Normalization <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> Query Optimization & Indexing <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Stored Procedures & Functions <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Data Migration & ETL Processes <span class="skill-level skill-intermediate">Intermediate</span></li>
+                        <li><i class="fas fa-check-circle"></i> Database Security & Backup <span class="skill-level skill-advanced">Advanced</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Backend Skills -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-server"></i> Backend Development</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Node.js & Express.js <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> REST API Development <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> Python & Django <span class="skill-level skill-intermediate">Intermediate</span></li>
+                        <li><i class="fas fa-check-circle"></i> PHP & Laravel <span class="skill-level skill-intermediate">Intermediate</span></li>
+                        <li><i class="fas fa-check-circle"></i> Authentication & Authorization <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> API Integration (Third-party) <span class="skill-level skill-advanced">Advanced</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Frontend Skills -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Frontend Development</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> HTML5, CSS3, JavaScript (ES6+) <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> React.js & Redux <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Vue.js <span class="skill-level skill-intermediate">Intermediate</span></li>
+                        <li><i class="fas fa-check-circle"></i> Responsive Web Design <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> UI/UX Principles <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Cross-browser Compatibility <span class="skill-level skill-advanced">Advanced</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Additional Skills -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Tools & Methodologies</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Git & GitHub/GitLab <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> Agile/Scrum Methodologies <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Docker & Containerization <span class="skill-level skill-intermediate">Intermediate</span></li>
+                        <li><i class="fas fa-check-circle"></i> AWS & Cloud Services <span class="skill-level skill-intermediate">Intermediate</span></li>
+                        <li><i class="fas fa-check-circle"></i> CI/CD Pipelines <span class="skill-level skill-intermediate">Intermediate</span></li>
+                        <li><i class="fas fa-check-circle"></i> Testing (Unit, Integration) <span class="skill-level skill-advanced">Advanced</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Soft Skills -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-users"></i> Professional Skills</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Problem-Solving & Analytics <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> Team Collaboration <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> Project Management <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Technical Documentation <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Client Communication <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Mentoring & Knowledge Sharing <span class="skill-level skill-intermediate">Intermediate</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Project Highlights -->
+                <div class="skill-category">
+                    <h3><i class="fas fa-project-diagram"></i> Project Experience</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> E-commerce Platforms <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> CRM & ERP Systems <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Data Analytics Dashboards <span class="skill-level skill-advanced">Advanced</span></li>
+                        <li><i class="fas fa-check-circle"></i> Mobile-responsive Web Apps <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> API Development & Integration <span class="skill-level skill-expert">Expert</span></li>
+                        <li><i class="fas fa-check-circle"></i> Database Migration Projects <span class="skill-level skill-advanced">Advanced</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About This Portfolio</h3>
+                    <p>This SQL showcase website is designed by Sergio Nieto to demonstrate database and full-stack development skills to potential employers.</p>
+                    <p class="portfolio-note">Portfolio of Sergio Nieto - Full Stack Developer</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Skills Highlighted</h3>
+                    <p>SQL Query Writing & Optimization</p>
+                    <p>Database Design & Architecture</p>
+                    <p>Full-Stack Web Development</p>
+                    <p>Interactive Web Interfaces</p>
+                    <p>API Development & Integration</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Technical Stack</h3>
+                    <p>HTML5, CSS3, JavaScript</p>
+                    <p>SQL (MySQL, PostgreSQL)</p>
+                    <p>Node.js, Express.js</p>
+                    <p>React.js, Vue.js</p>
+                    <p>Responsive Design</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>Created by <strong>Sergio Nieto</strong> as a portfolio piece for potential employers &copy; 2023</p>
+                <p>This is a frontend demonstration with simulated database interactions showcasing my technical capabilities.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Function to scroll to a section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Sample queries for the examples
+        const sampleQueries = [
+            "SELECT * FROM Products WHERE price > 100;",
+            "SELECT category, COUNT(*) as product_count FROM Products GROUP BY category;",
+            "SELECT first_name, last_name, email FROM Customers ORDER BY registration_date DESC LIMIT 5;",
+            "SELECT p.product_name, SUM(od.quantity) as total_sold FROM Order_Details od JOIN Products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY total_sold DESC LIMIT 5;"
+        ];
+        
+        // Function to execute the SQL query (simulated)
+        function executeQuery() {
+            const sqlEditor = document.getElementById('sqlEditor');
+            const queryResults = document.getElementById('queryResults');
+            const query = sqlEditor.value.trim().toUpperCase();
+            
+            // Show loading state
+            queryResults.innerHTML = '<p><i class="fas fa-spinner fa-spin"></i> Executing query...</p>';
+            
+            // Simulate server processing time
+            setTimeout(() => {
+                // Check for different query patterns and return appropriate results
+                if (query.includes('SELECT * FROM PRODUCTS') && query.includes('PRICE > 100')) {
+                    // Query for expensive products
+                    queryResults.innerHTML = `
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%; border-collapse: collapse;">
+                                <tr style="background-color: ${getComputedStyle(document.documentElement).getPropertyValue('--primary-blue')}; color: white;">
+                                    <th style="padding: 8px; text-align: left;">product_id</th>
+                                    <th style="padding: 8px; text-align: left;">product_name</th>
+                                    <th style="padding: 8px; text-align: left;">category</th>
+                                    <th style="padding: 8px; text-align: left;">price</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">1001</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Gaming Laptop</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Electronics</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">1299.99</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">1005</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Smartphone Pro</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Electronics</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">899.99</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">1012</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Designer Handbag</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Fashion</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">249.99</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p style="margin-top: 10px;"><strong>3 rows returned</strong></p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;"><i class="fas fa-user-circle"></i> <em>Query executed by Sergio Nieto's portfolio system</em></p>
+                    `;
+                } else if (query.includes('GROUP BY CATEGORY')) {
+                    // Query for category counts
+                    queryResults.innerHTML = `
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%; border-collapse: collapse;">
+                                <tr style="background-color: ${getComputedStyle(document.documentElement).getPropertyValue('--primary-blue')}; color: white;">
+                                    <th style="padding: 8px; text-align: left;">category</th>
+                                    <th style="padding: 8px; text-align: left;">product_count</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Electronics</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">12</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Clothing</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">8</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Books</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">15</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Home & Garden</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">7</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p style="margin-top: 10px;"><strong>4 rows returned</strong></p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;"><i class="fas fa-user-circle"></i> <em>Query executed by Sergio Nieto's portfolio system</em></p>
+                    `;
+                } else if (query.includes('FROM CUSTOMERS') && query.includes('ORDER BY')) {
+                    // Query for customers
+                    queryResults.innerHTML = `
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%; border-collapse: collapse;">
+                                <tr style="background-color: ${getComputedStyle(document.documentElement).getPropertyValue('--primary-blue')}; color: white;">
+                                    <th style="padding: 8px; text-align: left;">first_name</th>
+                                    <th style="padding: 8px; text-align: left;">last_name</th>
+                                    <th style="padding: 8px; text-align: left;">email</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Michael</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Brown</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">michael.b@email.com</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Sarah</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Johnson</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">sarah.j@email.com</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">David</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Lee</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">david.lee@email.com</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p style="margin-top: 10px;"><strong>3 rows returned</strong></p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;"><i class="fas fa-user-circle"></i> <em>Query executed by Sergio Nieto's portfolio system</em></p>
+                    `;
+                } else if (query.includes('SUM') && query.includes('GROUP BY')) {
+                    // Query for aggregate sales data
+                    queryResults.innerHTML = `
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%; border-collapse: collapse;">
+                                <tr style="background-color: ${getComputedStyle(document.documentElement).getPropertyValue('--primary-blue')}; color: white;">
+                                    <th style="padding: 8px; text-align: left;">product_name</th>
+                                    <th style="padding: 8px; text-align: left;">total_sold</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">USB-C Cable</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">45</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Wireless Mouse</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">32</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Laptop Backpack</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">28</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p style="margin-top: 10px;"><strong>3 rows returned</strong></p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;"><i class="fas fa-user-circle"></i> <em>Query executed by Sergio Nieto's portfolio system</em></p>
+                    `;
+                } else if (query.includes('FROM CUSTOMERS') && query.includes('JOIN') && query.includes('ORDERS')) {
+                    // Default result for the JOIN query between Customers and Orders
+                    queryResults.innerHTML = `
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%; border-collapse: collapse;">
+                                <tr style="background-color: ${getComputedStyle(document.documentElement).getPropertyValue('--primary-blue')}; color: white;">
+                                    <th style="padding: 8px; text-align: left;">first_name</th>
+                                    <th style="padding: 8px; text-align: left;">last_name</th>
+                                    <th style="padding: 8px; text-align: left;">order_date</th>
+                                    <th style="padding: 8px; text-align: left;">total_amount</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Emily</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Wilson</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">2023-06-15</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">345.67</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">David</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Lee</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">2023-06-14</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">289.99</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Jennifer</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Taylor</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">2023-06-12</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">267.50</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p style="margin-top: 10px;"><strong>Query executed successfully. 10 rows returned (showing 3)</strong></p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;">Execution time: 0.023 seconds</p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;"><i class="fas fa-user-circle"></i> <em>Query executed by Sergio Nieto's portfolio system</em></p>
+                    `;
+                } else {
+                    // Generic response for any other query
+                    queryResults.innerHTML = `
+                        <div style="overflow-x: auto;">
+                            <table style="width:100%; border-collapse: collapse;">
+                                <tr style="background-color: ${getComputedStyle(document.documentElement).getPropertyValue('--primary-blue')}; color: white;">
+                                    <th style="padding: 8px; text-align: left;">id</th>
+                                    <th style="padding: 8px; text-align: left;">name</th>
+                                    <th style="padding: 8px; text-align: left;">value</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">1</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Sample Result 1</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">123.45</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">2</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Sample Result 2</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">67.89</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">3</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">Sample Result 3</td>
+                                    <td style="padding: 8px; border-bottom: 1px solid #ddd;">45.67</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p style="margin-top: 10px;"><strong>Query executed successfully. 3 rows returned</strong></p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;">Execution time: 0.015 seconds</p>
+                        <p style="margin-top: 5px; font-size: 0.85rem; color: var(--primary-red);"><i class="fas fa-info-circle"></i> This is a simulated response. Your query: "${sqlEditor.value.substring(0, 50)}..."</p>
+                        <p style="margin-top: 5px; font-size: 0.9rem;"><i class="fas fa-user-circle"></i> <em>Query executed by Sergio Nieto's portfolio system</em></p>
+                    `;
+                }
+            }, 800);
+        }
+        
+        // Function to reset the query editor
+        function resetQuery() {
+            document.getElementById('sqlEditor').value = '';
+            document.getElementById('queryResults').innerHTML = '<p>Results will appear here after executing a query.</p><p>Try the default query or write your own using the database schema shown above.</p>';
+        }
+        
+        // Function to load a sample query
+        function loadSampleQuery() {
+            document.getElementById('sqlEditor').value = `SELECT c.first_name, c.last_name, o.order_date, o.total_amount
+FROM Customers c
+JOIN Orders o ON c.customer_id = o.customer_id
+WHERE o.status = 'Completed'
+ORDER BY o.order_date DESC
+LIMIT 10;`;
+        }
+        
+        // Function to load query examples
+        function loadQueryExample(index) {
+            if (index >= 0 && index < sampleQueries.length) {
+                document.getElementById('sqlEditor').value = sampleQueries[index];
+            }
+        }
+        
+        // Initialize with a sample query execution on page load
+        window.onload = function() {
+            // Execute the default query after a short delay
+            setTimeout(executeQuery, 500);
+        };
+    </script>
+</body>
+</html>
